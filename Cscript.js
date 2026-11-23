@@ -8,6 +8,14 @@ const shapeFields = document.getElementById('shapeFields')
 
 const addShapeButton = document.getElementById('addShapeButton')
 
+const makeTab = document.getElementById('makeTab')
+const drawTab = document.getElementById('drawTab')
+const listTab = document.getElementById('listTab')
+
+const makePage = document.getElementById('makePage')
+const drawPage = document.getElementById('drawPage')
+const listPage = document.getElementById('listPage')
+
 const shapes=[]
 const dimentions=[]
 
@@ -52,9 +60,9 @@ return {id:"point-0",X: startX ,Z:startZ}
 //次の座標計算=========================================
 function calculateCoordinates(start,shapeType,size,way) {
   
-  if (shapeType==="lineX"|| shapeType ==="step") {
+  if (shapeType ==="step") {
     return {X:size,Z:start.Z}
-  }else if(shapeType ==="lineZ" ||shapeType==="cylinder"){
+  }else if(shapeType==="cylinder"){
     
     
 
@@ -69,13 +77,13 @@ return{X:start.X,Z:start.Z + size*Number(way)}
 
 function calculateProfile(start,shapeList,dimentionList){
 
-const points=[{id:start.id,X:start.X,Z:start.Z}]
+const points=[{id:start.id,X:start.X,Z:start.Z,type:"start"}]
 
 for(const shape of shapeList){
 
 const previousPoint = points[points.length-1]
 
-if(shape.type !== "lineX" && shape.type !== "lineZ" && shape.type !== "cylinder" &&  shape.type !=="step"){
+if(shape.type !== "cylinder" &&  shape.type !=="step"){
 
 return{ok:false,error:"未対応の形状"} 
 
@@ -84,14 +92,14 @@ return{ok:false,error:"未対応の形状"}
 
 //条件にあうかチェック
 const matches = dimentionList.filter(dimention =>(
-(shape.type === "lineX"|| shape.type==="step" ) &&
+shape.type==="step"  &&
 dimention.type ==="diameterX" &&  //Xの直径を表す数字か
 dimention.fromPointId === previousPoint.id &&  //今の線の始点を参照しているか
 dimention.toPointId === shape.endPointId  //今の線の終点を参照しているか
 
 )||(
 
-(shape.type === "lineZ" || shape.type ==="cylinder") && 
+shape.type ==="cylinder" && 
 dimention.type ==="lengthZ" &&  //Xの直径を表す数字か
 dimention.fromPointId === previousPoint.id &&  //今の線の始点を参照しているか
 dimention.toPointId === shape.endPointId  //今の線の終点を参照しているか
@@ -115,7 +123,7 @@ return{ok:false,error:"直径が不正"}
 
 const nextPoint = calculateCoordinates(previousPoint,shape.type,size,matches[0].way)
 
-points.push({id:shape.endPointId,X:nextPoint.X,Z:nextPoint.Z})
+points.push({id:shape.endPointId,X:nextPoint.X,Z:nextPoint.Z,type:shape.type})
 
 }
 
@@ -152,57 +160,8 @@ return
 
 const shapeData={id:shapeId,type:shapeType,endPointId:endPointId}
 
-if(shapeType==="lineX"){
-  const endXinput = document.getElementById('lineXEnd')
-  
 
-  
-  const endXvalue = endXinput.value
-  
-  if (endXvalue ==="") {
-    alert("終点を入力してください")
-    return
-  }
-  
-const endX = Number(endXvalue)
-  
-  if (endX < 0) {
-    alert("終点が負")
-    return
-  }
-
-
-
-const dimentionData={id:dimentionId,type:"diameterX",value:endX,fromPointId:fromPointId,toPointId:endPointId}
-
-list.push(dimentionData)        //今のIDの情報を形状配列と寸法配列に入れる
-
-
-}else if(shapeType==="lineZ"){
-
-const move = document.getElementById('lineZMove').valueAsNumber
-
-const way = document.getElementById('lineZWay').value
-
-if( !Number.isFinite(move) || move <=0){
-
-alert("Zは0より大きくして")
-return
-
-}
-
-if(way !=="-1" && way !== "1" ){
-
-alert("方向は？")
-return
-
-}
-
-const dimentionData={id:dimentionId,type:"lengthZ",value:move,fromPointId:fromPointId,toPointId:endPointId,way:way}
-
-list.push(dimentionData)        //今のIDの情報を形状配列と寸法配列に入れる
-
-}else if (shapeType === "cylinder") {
+if (shapeType === "cylinder") {
   
   const move = document.getElementById('cylinderLength').valueAsNumber
   
@@ -282,16 +241,29 @@ showSvg(check.points)  //図を描く
 function showList(points){
 
 const box = document.getElementById("coordinateList")
+
 box.replaceChildren()
 
+let count = 0
 
 for(const point of points){
 
-const line = document.createElement("p")
+const line = document.createElement("tr")
+const numberBox =document.createElement("td")
+const nameBox = document.createElement("td")
+const xBox = document.createElement("td")
+const zBox = document.createElement("td")
+const noteBox = document.createElement("td")
 
-line.textContent =`${point.id} X${point.X.toFixed(3)} Z${point.Z.toFixed(3)}`
+numberBox.textContent = count
+xBox.textContent = point.X.toFixed(3)
+zBox.textContent = point.Z.toFixed(3)
+
+line.append(numberBox,nameBox,xBox,zBox,noteBox)
 
 box.append(line)
+
+count++
 
 }
 
@@ -302,7 +274,6 @@ box.append(line)
 
 function showSvg(points){
 
-const svg = document.getElementById('profileSvg')
 
 const path = document.getElementById('profilePath')
 
@@ -328,10 +299,38 @@ text += `L ${x} ${y}`
 
 path.setAttribute("d",text)
 
+fitSvg()
+
+};
+
+//図を枠に合わせる======================
+function fitSvg(){
+
+const svg = document.getElementById('profileSvg')
+
+const path = document.getElementById('profilePath')
 const box = path.getBBox()
 
 svg.setAttribute("viewBox",`${box.x-10} ${box.y-10} ${box.width+20} ${box.height+20}`)
 
+
+};
+
+//タブの切り替え==================================
+function showTab(tab,page){
+
+makeTab.classList.remove("now")
+drawTab.classList.remove("now")
+listTab.classList.remove("now")
+
+makePage.hidden = true
+drawPage.hidden = true;
+listPage.hidden = true;
+
+tab.classList.add("now")
+page.hidden = false
+
+fitSvg()
 
 };
 
@@ -344,56 +343,7 @@ const shapeType = shapeTypeSelect.value
 //古い入力欄を残さない
 shapeFields.replaceChildren()
 
-if(shapeType ==="lineX"){
-
-const label = document.createElement("label")
-const input = document.createElement("input")
-
-label.textContent="終点直径"
-label.htmlFor="lineXEnd"  //labelのfor指定
-input.type="number"
-input.id="lineXEnd"
-
-
-shapeFields.append(label)
-shapeFields.append(input)
-
-}else if(shapeType==="lineZ"){
-
-const label = document.createElement("label")
-const input = document.createElement("input")
-const wayLabel = document.createElement("label")
-const way = document.createElement("select")
-const minus = document.createElement("option")
-const plus = document.createElement("option")
-
-label.textContent="Zの長さ"
-label.htmlFor="lineZMove"  //labelのfor指定 lineZMoveのIdの部品の為のラベル　
-
-input.type="number"
-input.id="lineZMove"
-input.min="0"
-input.step="any"
-
-wayLabel.textContent="Zの方向"
-wayLabel.htmlFor ="lineZWay"
-
-way.id="lineZWay"
-
-minus.textContent = "Zマイナス方向"
-minus.value ="-1"
-
-plus.textContent = "Zプラス方向"
-plus.value ="1"
-
-
-shapeFields.append(label,input,wayLabel,way)
-
-
-way.append(minus,plus)
-
-
-}else if(shapeType==="cylinder"){
+if(shapeType==="cylinder"){
 
 const label = document.createElement("label")
 const input = document.createElement("input")
@@ -431,6 +381,10 @@ shapeFields.append(label,input)
 
 shapeTypeSelect.addEventListener("change",showShapeFields);
 addShapeButton.addEventListener('click',addShape);
+makeTab.addEventListener("click",() => showTab(makeTab,makePage))
+drawTab.addEventListener("click",() => showTab(drawTab,drawPage))
+listTab.addEventListener("click",() => showTab(listTab,listPage))
 
-//初期選択の直線Xに対応する入力欄表示
+//初期選択の円筒部に対応する入力欄表示
 showShapeFields();
+showTab(makeTab,makePage)
