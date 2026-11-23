@@ -9,6 +9,7 @@ initial-scale=1">
 
 <title>NC旋盤 座標計算</title>
 
+
 <link rel="stylesheet" href="Cstyle.css">
 
 </head>
@@ -18,9 +19,14 @@ initial-scale=1">
 
 <header class="app-header">
 
-<h1>NC旋盤 座標計算</h1>
+<h1>NC旋盤 座標計算アプリ</h1>
 
-<p>図面寸法から加工座標を自動計算</p>
+<button type="button" id="openButton">開く</button>
+
+<button type="button" id="saveButton">保存</button>
+
+
+
 
 </header>
 
@@ -28,26 +34,45 @@ initial-scale=1">
 
 <main class="app-main">
 
-<section class="start-card">
+<div class="tabs">
 
-<h2>始点設定</h2>
+<button id="makeTab" type="button" class ="tab now">作成・編集</button>
+
+<button id="drawTab" class="tab" type="button">プレビュー</button>
+<button id="listTab" class="tab" type="button">座標一覧</button>
+
+</div>
+
+<div id="makePage">
+
+<section class="card">
+
+<h2 ><span class="number">1</span>始点設定</h2>
 
 <div class="start-fields">
 
   <div class="start-field">
   
   <label for="startX">始点X(直径)</label>
+<div class="row">
 
-  <input type="number" id="startX" min="0" step="any" required>
+  <input type="number" id="startX" min="0" step="any" >
   
+<span class="unit">mm</span>
+</div>
+
   </div>
 
 
   <div class="start-field">
   
   <label for="startZ">始点Z</label>
+<div class="row">
 
-  <input type="number" id="startZ" step="any" required>
+  <input type="number" id="startZ" step="any">
+
+<span class="unit">mm</span>
+</div>
 
   </div>
 
@@ -58,35 +83,91 @@ initial-scale=1">
 
 
 
-<section class="shape-card">
+<section class="card">
 
-<h2>形状追加</h2>
+<h2><span class="number">2</span>形状を追加<small>(図面の寸法をそのまま入力)</small></h2>
+
+<div class="pair">
+<div>
+
 
 <label for ="shapeType">形状の種類</label>
 
 <select id="shapeType">
   
-  <option value="lineX">直線X</option>
-  <option value="lineZ">直線Z</option>
-  <option value="cylinder">円筒部</option>
+  <option value="cylinder">円筒部(直線Z)</option>
   <option value="step">段差</option>
   <option value="tepa">テーパ</option>
+  <option value="R">R</option>
+  <option value="C">C</option>
 
 </select>
+</div>
+<p id="shapeNote" class="note">現在の直径で、Z方向に長さを加工します</p>
+</div>
 
 <div id="shapeFields"></div>
 
-<button type="button" id="addShapeButton">形状を追加</button>
+<button type="button" id="addShapeButton">+ この形状を登録</button>
 
 </section>
 
-<svg id="profileSvg" class="shape-card">
+<section class="card">
+<h2><span class="number">3</span>登録済みの形状<small>(加工順)</small></h2>
+<div id="shapeList"></div>
+
+<div class="bar">
+<button type="button" id="upButton">↑ 上へ</button>
+<button type="button" id="downButton">↓ 下へ</button>
+<button type="button" id="clearButton">❌　すべて削除</button>
+</div>
+</section>
+
+
+</div>
+
+
+<div id="drawPage">
+
+<section class="card">
+<h2>加工輪郭プレビュー<small>(外径)</small></h2>
+
+<p class="axis unit">↑ X(直径) → Z(軸方向)</p>
+
+<svg id="profileSvg">
 
 <path id="profilePath" fill="none" vector-effect="non-scaling-stroke" stroke="#0755BA" stroke-width="3"></path>
 
 </svg>
+</section>
 
-<div id = "coordinateList" class= "shape-card"></div>
+<section class="card info">
+<p class="pick"><span class="number">i</span>現在の選択：<span id="pickName">なし</span></p>
+<p class="unit">プレビューの紫の部分が、選択中の加工形状です。<br>寸法を変えると、座標とプレビューが自動で更新されます。</p>
+</section>
+
+</div>
+
+<div id="listPage">
+
+<section class="card">
+<h2>座標一覧<small>(加工順)</small></h2>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>形状</th>
+<th>X(直径)</th>
+<th>Z</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody id="coordinateList"></tbody>
+</table>
+</section>
+
+</div>
+
 
 </main>
 
