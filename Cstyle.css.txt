@@ -1,0 +1,112 @@
+*{
+box-sizing: border-box;
+
+}
+
+body{
+margin:0;
+background-color:#F3F7FD;
+color:#132B50;
+font-family:system-ui,sans-serif;
+
+}
+
+.app-header{
+background-color:#0755BA;
+color:white;
+text-align:center;
+padding:24px 16px;
+
+}
+
+.app-main{
+max-width:540px;
+margin:0 auto;
+padding:16px;
+
+}
+
+.start-card{
+background-color:white;
+border:#CBD5E1 1px solid;
+border-radius:12px;
+padding:16px;
+
+}
+
+.start-fields{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+
+}
+
+.start-field label{
+display:block;
+margin-bottom:8px;
+
+}
+
+.start-field input{
+width:100%;
+min-height:48px;
+padding:12px;
+border:1px solid #CBD5E1;
+border-radius:8px;
+
+}
+
+.shape-card{
+background-color:white;
+padding:16px;
+border:1px solid #CBD5E1;
+border-radius:12px;
+margin-top:16px;
+
+}
+
+.shape-card label{
+display:block;
+margin-bottom:8px;
+
+}
+
+.shape-card select{
+padding:12px;
+width:100%;
+min-height:48px;
+border:1px solid #CBD5E1;
+border-radius:8px;
+
+
+}
+
+#shapeFields{
+margin:16px 0;
+
+}
+
+#shapeFields input{
+width:100%;
+min-height:48px;
+padding:12px;
+border:1px solid #CBD5E1;
+border-radius:8px;
+
+}
+
+#addShapeButton{
+background-color:#0755BA;
+color:white;
+width:100%;
+min-height:48px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+
+}
+
+
+
+
+
