@@ -38,7 +38,6 @@ initial-scale=1">
 
 <button id="makeTab" type="button" class ="tab now">作成・編集</button>
 
-<button id="drawTab" class="tab" type="button">プレビュー</button>
 <button id="listTab" class="tab" type="button">座標一覧</button>
 
 </div>
@@ -95,11 +94,11 @@ initial-scale=1">
 
 <select id="shapeType">
   
-  <option value="cylinder">円筒部(直線Z)</option>
-  <option value="step">段差</option>
-  <option value="tepa">テーパ</option>
-  <option value="R">R</option>
-  <option value="C">C</option>
+  <option value="cylinder">外径切削(Z方向)</option>
+  <option value="step">端面切削(X方向)</option>
+  <option value="tepa">テーパ(斜め)</option>
+  <option value="R">R(角丸め)</option>
+  <option value="C">C(45°面取り)</option>
 
 </select>
 </div>
@@ -119,7 +118,7 @@ initial-scale=1">
 <div class="bar">
 <button type="button" id="upButton">↑ 上へ</button>
 <button type="button" id="downButton">↓ 下へ</button>
-<button type="button" id="clearButton">❌　すべて削除</button>
+<button type="button" id="clearButton">❌ すべて削除</button>
 </div>
 </section>
 
@@ -136,7 +135,11 @@ initial-scale=1">
 
 <svg id="profileSvg">
 
-<path id="profilePath" fill="none" vector-effect="non-scaling-stroke" stroke="#0755BA" stroke-width="3"></path>
+<path id="profilePath" fill="#DBEAFE" vector-effect="non-scaling-stroke" stroke="#0755BA" stroke-width="3"></path>
+    <use href="#profilePath" transform="scale(1,-1)" opacity= "0.35"></use>
+    <line x1="-100000" y1="0" x2="100000" y2="0" stroke="#64748B" stroke-width="1" stroke-dasharray="12 3 3 3" vector-effect="non-scaling-stroke"></line>
+    
+    <path id="selectedPath" fill="none" stroke="#9333EA" stroke-width="5" vector-effect="non-scaling-stroke"></path>
 
 </svg>
 </section>
