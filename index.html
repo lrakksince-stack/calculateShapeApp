@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang = "ja">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,
+initial-scale=1">
+
+<title>NC旋盤 座標計算</title>
+
+
+<link rel="stylesheet" href="Cstyle.css">
+
+</head>
+
+<body>
+
+
+<header class="app-header">
+
+<h1>NC旋盤 座標計算アプリ</h1>
+
+<button type="button" id="openButton">開く</button>
+
+<button type="button" id="saveButton">保存</button>
+
+
+
+
+</header>
+
+
+
+<main class="app-main">
+
+<div class="tabs">
+
+<button id="makeTab" type="button" class ="tab now">作成・編集</button>
+
+<button id="listTab" class="tab" type="button">座標一覧</button>
+
+</div>
+
+<div id="makePage">
+
+<section class="card">
+
+<h2 ><span class="number">1</span>始点設定</h2>
+
+<div class="start-fields">
+
+  <div class="start-field">
+  
+  <label for="startX">始点X(直径)</label>
+<div class="row">
+
+  <input type="number" id="startX" min="0" step="any" >
+  
+<span class="unit">mm</span>
+</div>
+
+  </div>
+
+
+  <div class="start-field">
+  
+  <label for="startZ">始点Z</label>
+<div class="row">
+
+  <input type="number" id="startZ" step="any">
+
+<span class="unit">mm</span>
+</div>
+
+  </div>
+
+</div>
+
+
+</section>
+
+
+
+<section class="card">
+
+<h2><span class="number">2</span>形状を追加<small>(図面の寸法をそのまま入力)</small></h2>
+
+<div class="pair">
+<div>
+
+
+<label for ="shapeType">形状の種類</label>
+
+<select id="shapeType">
+  
+  <option value="cylinder">外径切削(Z方向)</option>
+  <option value="step">端面切削(X方向)</option>
+  <option value="tepa">テーパ(斜め)</option>
+  <option value="R">R(角丸め)</option>
+  <option value="C">C(45°面取り)</option>
+
+</select>
+</div>
+<p id="shapeNote" class="note">現在の直径で、Z方向に長さを加工します</p>
+</div>
+
+<div id="shapeFields"></div>
+
+<button type="button" id="addShapeButton">+ この形状を登録</button>
+
+</section>
+
+<section class="card">
+<h2><span class="number">3</span>登録済みの形状<small>(加工順)</small></h2>
+<div id="shapeList"></div>
+
+<div class="bar">
+<button type="button" id="upButton">↑ 上へ</button>
+<button type="button" id="downButton">↓ 下へ</button>
+<button type="button" id="clearButton">❌ すべて削除</button>
+</div>
+</section>
+
+
+</div>
+
+
+<div id="drawPage">
+
+<section class="card">
+<h2>加工輪郭プレビュー<small>(外径)</small></h2>
+
+<p class="axis unit">↑ X(直径) → Z(軸方向)</p>
+
+<svg id="profileSvg">
+
+<path id="profilePath" fill="#DBEAFE" vector-effect="non-scaling-stroke" stroke="#0755BA" stroke-width="3"></path>
+    <use href="#profilePath" transform="scale(1,-1)" opacity= "0.35"></use>
+    <line x1="-100000" y1="0" x2="100000" y2="0" stroke="#64748B" stroke-width="1" stroke-dasharray="12 3 3 3" vector-effect="non-scaling-stroke"></line>
+    
+    <path id="selectedPath" fill="none" stroke="#9333EA" stroke-width="5" vector-effect="non-scaling-stroke"></path>
+
+</svg>
+</section>
+
+<section class="card info">
+<p class="pick"><span class="number">i</span>現在の選択：<span id="pickName">なし</span></p>
+<p class="unit">プレビューの紫の部分が、選択中の加工形状です。<br>寸法を変えると、座標とプレビューが自動で更新されます。</p>
+</section>
+
+</div>
+
+<div id="listPage">
+
+<section class="card">
+<h2>座標一覧<small>(加工順)</small></h2>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>形状</th>
+<th>X(直径)</th>
+<th>Z</th>
+<th>備考</th>
+</tr>
+</thead>
+<tbody id="coordinateList"></tbody>
+</table>
+</section>
+
+</div>
+
+
+</main>
+
+<script src="Cscript.js"></script>
+</body></html>
