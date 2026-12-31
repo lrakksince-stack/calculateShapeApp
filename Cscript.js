@@ -1070,6 +1070,7 @@ if(start === undefined){
   return
 }
 const testShapes = shapes.slice()
+const testDimentions = dimentions.map(one=>({...one}))
 
 const moving = testShapes[number]
 
@@ -1083,24 +1084,28 @@ testShapes[nextNumber] = moving
         const beforeId = getStartId(shapes, shapes.indexOf(shape), "point-0")
         const afterId = getStartId(testShapes, testShapes.indexOf(shape), "point-0")
 
-        const broken = dimentions.some(one => one.toPointId === shape.endPointId && one.type !== "diameterX" && one.fromPointId === beforeId && beforeId !== afterId)
+        
 
-        if (broken) {
-
-            alert("長さの測り始めがずれるので、並び替えできません")
-            return
-        }
-
+for(const one of testDimentions){
+    
+    if (one.toPointId === shape.endPointId && one.type !== "diameterX" && one.fromPointId === beforeId && beforeId !== afterId) {
+        
+        one.fromPointId = afterId
+        
+        
+    }
+}
      
     }
 
-const check = calculateProfile(start,testShapes,dimentions)
+const check = calculateProfile(start,testShapes,testDimentions)
 //ここからは計算結果を調べて一覧と図に反映する  
 if(check.ok === false && check.draft !==true){
   alert(check.error)
   return
     }
-    //ここからは並び替えで困らないようにする
+    
+        //ここからは並び替えで困らないようにする
     if (check.draft === true && calculateProfile(start,shapes,dimentions).draft !== true ){
 
         alert("座標の位置が決まらなくなるので、並び替えできません")
@@ -1109,6 +1114,10 @@ if(check.ok === false && check.draft !==true){
 shapes.length = 0
 
 shapes.push(...testShapes)
+
+dimentions.length = 0
+    dimentions.push(...testDimentions)
+
 showResult(check)
 showShapes()
 showShapeFields()
